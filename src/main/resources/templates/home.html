@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>首頁</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Spring Boot MVC 範本</h1>
+        <p th:text="${message}">這是預設訊息</p>
+        
+        <div class="links">
+            <a href="/greeting">前往問候頁面</a>
+        </div>
+    </div>
+</body>
+</html>

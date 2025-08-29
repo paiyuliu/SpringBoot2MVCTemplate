@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${employee.empNo == null ? '添加新員工' : '編輯員工資料'}">添加/編輯員工</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 th:text="${employee.empNo == null ? '添加新員工' : '編輯員工資料'}">添加/編輯員工</h1>
+        
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/employees}">員工列表</a></li>
+                <li class="breadcrumb-item active" aria-current="page" th:text="${employee.empNo == null ? '添加新員工' : '編輯員工資料'}"></li>
+            </ol>
+        </nav>
+        
+        <form th:action="@{/employees/save}" th:object="${employee}" method="post" class="needs-validation" novalidate>
+            <input type="hidden" th:field="*{createDate}" />
+            
+            <div class="row g-3">
+                <!-- 員工編號 -->
+                <div class="col-md-4">
+                    <label for="empNo" class="form-label">員工編號 *</label>
+                    <input type="text" class="form-control" id="empNo" th:field="*{empNo}" required th:readonly="${employee.empNo != null}">
+                    <div class="invalid-feedback">員工編號為必填項</div>
+                </div>
+                
+                <!-- 中文姓名 -->
+                <div class="col-md-4">
+                    <label for="empName" class="form-label">中文姓名 *</label>
+                    <input type="text" class="form-control" id="empName" th:field="*{empName}" required>
+                    <div class="invalid-feedback">中文姓名為必填項</div>
+                </div>
+                
+                <!-- 英文姓名 -->
+                <div class="col-md-4">
+                    <label for="empNameEng" class="form-label">英文姓名</label>
+                    <input type="text" class="form-control" id="empNameEng" th:field="*{empNameEng}">
+                </div>
+                
+                <!-- 簡體中文姓名 -->
+                <div class="col-md-4">
+                    <label for="empNameChn" class="form-label">簡體中文姓名</label>
+                    <input type="text" class="form-control" id="empNameChn" th:field="*{empNameChn}">
+                </div>
+                
+                <!-- 性別 -->
+                <div class="col-md-4">
+                    <label for="sexMOrF" class="form-label">性別</label>
+                    <select class="form-select" id="sexMOrF" th:field="*{sexMOrF}">
+                        <option value="">-- 請選擇 --</option>
+                        <option value="M">男</option>
+                        <option value="F">女</option>
+                    </select>
+                </div>
+                
+                <!-- 地區別 -->
+                <div class="col-md-4">
+                    <label for="areaFlag" class="form-label">地區別</label>
+                    <input type="text" class="form-control" id="areaFlag" th:field="*{areaFlag}">
+                </div>
+                
+                <!-- AD帳號 -->
+                <div class="col-md-4">
+                    <label for="adAccount" class="form-label">AD帳號</label>
+                    <input type="text" class="form-control" id="adAccount" th:field="*{adAccount}">
+                </div>
+                
+                <!-- Email -->
+                <div class="col-md-4">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" th:field="*{email}">
+                </div>
+                
+                <!-- 部門ID -->
+                <div class="col-md-4">
+                    <label for="deptId" class="form-label">部門ID</label>
+                    <input type="text" class="form-control" id="deptId" th:field="*{deptId}">
+                </div>
+                
+                <!-- 部門名稱 -->
+                <div class="col-md-4">
+                    <label for="deptName" class="form-label">部門名稱</label>
+                    <input type="text" class="form-control" id="deptName" th:field="*{deptName}">
+                </div>
+                
+                <!-- 職稱等級 -->
+                <div class="col-md-4">
+                    <label for="titleDegree" class="form-label">職稱等級</label>
+                    <input type="number" class="form-control" id="titleDegree" th:field="*{titleDegree}">
+                </div>
+                
+                <!-- 職稱名稱 -->
+                <div class="col-md-4">
+                    <label for="titleName" class="form-label">職稱名稱</label>
+                    <input type="text" class="form-control" id="titleName" th:field="*{titleName}">
+                </div>
+                
+                <!-- 到職日期 -->
+                <div class="col-md-4">
+                    <label for="indate" class="form-label">到職日期</label>
+                    <input type="date" class="form-control" id="indate" th:field="*{indate}">
+                </div>
+                
+                <!-- 離職日期 -->
+                <div class="col-md-4">
+                    <label for="outdate" class="form-label">離職日期</label>
+                    <input type="date" class="form-control" id="outdate" th:field="*{outdate}">
+                </div>
+                
+                <!-- 在職狀態 -->
+                <div class="col-md-4">
+                    <label for="enableFlag" class="form-label">在職狀態</label>
+                    <select class="form-select" id="enableFlag" th:field="*{enableFlag}">
+                        <option value="Y">在職</option>
+                        <option value="N">離職</option>
+                    </select>
+                </div>
+                
+                <!-- 出生日期 -->
+                <div class="col-md-4">
+                    <label for="birth" class="form-label">出生日期</label>
+                    <input type="date" class="form-control" id="birth" th:field="*{birth}">
+                </div>
+                
+                <!-- 職務類別 -->
+                <div class="col-md-4">
+                    <label for="job" class="form-label">職務類別</label>
+                    <input type="text" class="form-control" id="job" th:field="*{job}">
+                </div>
+                
+                <!-- 類別 -->
+                <div class="col-md-4">
+                    <label for="category" class="form-label">類別</label>
+                    <input type="text" class="form-control" id="category" th:field="*{category}">
+                </div>
+                
+                <!-- 員工類型 -->
+                <div class="col-md-4">
+                    <label for="empType" class="form-label">員工類型</label>
+                    <select class="form-select" id="empType" th:field="*{empType}">
+                        <option value="1">員工</option>
+                        <option value="9">會議室/資源</option>
+                    </select>
+                </div>
+                
+                <!-- 學歷 -->
+                <div class="col-md-8">
+                    <label for="education" class="form-label">學歷</label>
+                    <input type="text" class="form-control" id="education" th:field="*{education}">
+                </div>
+                
+                <!-- 銀行代號 -->
+                <div class="col-md-4">
+                    <label for="bankId" class="form-label">銀行代號</label>
+                    <input type="text" class="form-control" id="bankId" th:field="*{bankId}">
+                </div>
+                
+                <!-- 分行代號 -->
+                <div class="col-md-4">
+                    <label for="branchId" class="form-label">分行代號</label>
+                    <input type="text" class="form-control" id="branchId" th:field="*{branchId}">
+                </div>
+                
+                <!-- 銀行帳號 -->
+                <div class="col-md-4">
+                    <label for="bankAccount" class="form-label">銀行帳號</label>
+                    <input type="text" class="form-control" id="bankAccount" th:field="*{bankAccount}">
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="d-flex justify-content-between">
+                <a th:href="@{/employees}" class="btn btn-secondary">返回</a>
+                <button class="btn btn-primary" type="submit">保存</button>
+            </div>
+        </form>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 表單驗證
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+    </script>
+</body>
+</html>

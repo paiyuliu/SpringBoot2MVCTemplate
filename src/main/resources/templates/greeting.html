@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>問候</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>問候頁面</h1>
+        <p th:text="'您好, ' + ${name} + '!'" >Hello, World!</p>
+        
+        <div class="links">
+            <a href="/">返回首頁</a>
+        </div>
+        
+        <form action="/greeting" method="get">
+            <label for="name">您的名稱:</label>
+            <input type="text" id="name" name="name">
+            <button type="submit">送出</button>
+        </form>
+    </div>
+</body>
+</html>
